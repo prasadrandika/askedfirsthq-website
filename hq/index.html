@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#fffaf6">
+<title>AskedFirst HQ</title>
+<link rel="icon" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/icon-512.png">
+<style>
+:root{--bg:#fffaf6;--ink:#2a1633;--soft:#6e5a78;--line:#eadfe6;--card:#ffffff;--ok:#0f8a66;--bad:#c4325f;--warn:#b86a00;
+--grad:linear-gradient(100deg,#ff8a3d,#ff3d8b 55%,#7a4dff);--r:16px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 "Manrope",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+padding:env(safe-area-inset-top) 0 40px}
+main{max-width:980px;margin:0 auto;padding:16px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:4px 0 16px}
+.brand{font-weight:800;font-size:20px;letter-spacing:-.2px}
+.brand span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.updated{color:var(--soft);font-size:13px;text-align:right}
+button{font:inherit;cursor:pointer;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);padding:8px 14px}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #ff3d8b55;outline-offset:2px}
+.grid{display:grid;gap:14px;grid-template-columns:1fr}
+@media(min-width:820px){.grid{grid-template-columns:1.1fr .9fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+h2{font-size:14px;color:var(--soft);font-weight:700;margin:0 0 10px}
+.money{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.big{font-size:44px;font-weight:800;line-height:1}
+.bar{height:12px;border-radius:99px;background:#f3e9ef;overflow:hidden;margin:12px 0 6px}
+.bar i{display:block;height:100%;background:var(--grad);border-radius:99px}
+.muted{color:var(--soft);font-size:13px}
+.needs .item{border-top:1px solid var(--line);padding:12px 0}
+.needs .item:first-of-type{border-top:0;padding-top:0}
+.type{display:inline-block;font-size:12px;font-weight:700;color:#7a4dff;background:#f1ebff;border-radius:99px;padding:2px 9px;margin-right:6px}
+.type.money{color:var(--bad);background:#ffe9f0}
+.what{font-weight:700;margin:6px 0}
+details{color:var(--soft);font-size:13px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center}
+.yes{background:var(--ink);color:#fff;border-color:var(--ink)}
+.no{color:var(--bad)}
+textarea{width:100%;min-height:42px;border:1px solid var(--line);border-radius:12px;padding:8px;font:inherit;margin-top:8px}
+.done{color:var(--ok);font-weight:700}
+.funnel .f{display:grid;grid-template-columns:130px 1fr 44px;gap:8px;align-items:center;margin:7px 0}
+.funnel .t{height:10px;border-radius:99px;background:#f3e9ef;overflow:hidden}
+.funnel .t i{display:block;height:100%;background:var(--grad)}
+.funnel .n{text-align:right;font-weight:800}
+.agents{list-style:none;margin:0;padding:0}
+.agents li{display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding:8px 0;font-size:14px}
+.agents li:first-child{border-top:0}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:8px;background:#ccc}
+.dot.ok{background:var(--ok)}.dot.old{background:var(--warn)}
+.pill{display:inline-block;border-radius:99px;padding:3px 10px;font-weight:700;font-size:13px}
+.pill.on{background:#e3f6ef;color:var(--ok)}.pill.off{background:#f3e9ef;color:var(--soft)}.pill.stop{background:#ffe9f0;color:var(--bad)}
+pre{white-space:pre-wrap;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;margin:0;color:#3d2a47}
+#login{max-width:420px;margin:12vh auto;text-align:left}
+#login input{width:100%;padding:12px;border-radius:12px;border:1px solid var(--line);font:inherit;margin:10px 0}
+.err{color:var(--bad);font-size:13px}
+@media(prefers-reduced-motion:no-preference){.bar i,.funnel .t i{transition:width .6s ease}}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="brand">Asked<span>First</span> HQ</div>
+    <div class="updated" id="updated">Loading…</div>
+  </header>
+
+  <section id="login" class="card" hidden>
+    <h2>Unlock your dashboard</h2>
+    <p class="muted">Paste your dashboard key once on this device. It is stored only in this browser.</p>
+    <input id="keyIn" type="password" autocomplete="off" placeholder="Dashboard key" aria-label="Dashboard key">
+    <button class="yes" id="keyBtn">Open dashboard</button>
+    <p class="err" id="loginErr"></p>
+  </section>
+
+  <div id="app" hidden>
+    <div class="grid">
+      <div>
+        <section class="card" aria-labelledby="h-money">
+          <h2 id="h-money">Money this month</h2>
+          <div class="money"><div class="big" id="mMonth">$0</div><div class="muted" id="mTotal"></div></div>
+          <div class="bar" aria-hidden="true"><i id="mBar" style="width:0"></i></div>
+          <div class="muted" id="mTarget"></div>
+        </section>
+        <section class="card needs" style="margin-top:14px" aria-labelledby="h-needs">
+          <h2 id="h-needs">Needs you</h2>
+          <div id="needs"></div>
+        </section>
+      </div>
+      <div>
+        <section class="card funnel" aria-labelledby="h-funnel">
+          <h2 id="h-funnel">From lead to customer</h2>
+          <div id="funnel"></div>
+        </section>
+        <section class="card" style="margin-top:14px" aria-labelledby="h-out">
+          <h2 id="h-out">Outreach</h2>
+          <div id="outreach"></div>
+        </section>
+        <section class="card" style="margin-top:14px" aria-labelledby="h-agents">
+          <h2 id="h-agents">Agents</h2>
+          <ul class="agents" id="agents"></ul>
+        </section>
+      </div>
+    </div>
+    <section class="card" style="margin-top:14px" aria-labelledby="h-ceo">
+      <h2 id="h-ceo">Last CEO note</h2>
+      <pre id="ceo"></pre>
+    </section>
+    <p class="muted" style="text-align:center;margin-top:18px">Updates every 2 hours. Your Approve/Reject clicks reach the brain within 2 hours.
+      <button id="forget" style="margin-left:8px">Forget key on this device</button></p>
+  </div>
+</main>
+<script>
+const API = 'https://script.google.com/macros/s/AKfycbxdhi-eWa4-LOnIBDcDlBBBCPftw_Xk-27BkSmeV-4lh5NxaqbN-nK7vsK9BLzcTiGd/exec';
+let KEY = '';
+try { KEY = localStorage.getItem('af_dash_key') || ''; } catch (e) {}
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const usd = n => '$' + Number(n || 0).toLocaleString('en-US', {maximumFractionDigits: 0});
+
+async function load() {
+  if (!KEY) { $('login').hidden = false; $('updated').textContent = ''; return; }
+  try {
+    const r = await fetch(API + '?action=dash&key=' + encodeURIComponent(KEY), {credentials: 'omit'});
+    const j = await r.json();
+    if (!j.ok) throw new Error(j.error === 'key' ? 'That key did not work.' : 'Could not load.');
+    $('login').hidden = true; $('app').hidden = false;
+    render(j.data || {}, j.pending_clicks || []);
+  } catch (e) {
+    $('app').hidden = true; $('login').hidden = false; $('loginErr').textContent = e.message || 'Could not load.';
+  }
+}
+
+function render(d, clicks) {
+  $('updated').textContent = 'Updated ' + (d.generated || '—');
+  const m = d.money || {};
+  $('mMonth').textContent = usd(m.month);
+  $('mTotal').textContent = usd(m.total) + ' all time · ' + (m.customers || 0) + ' customers';
+  const pct = m.target_usd ? Math.min(100, Math.round(100 * (m.month || 0) / m.target_usd)) : 0;
+  $('mBar').style.width = pct + '%';
+  $('mTarget').textContent = m.target_usd ? `Target: ${m.target_name} — ${usd(m.target_usd)} by ${m.target_by} (${pct}%)` : 'Target: ' + (m.target_name || 'not set yet');
+
+  const clicked = Object.fromEntries(clicks.map(c => [c.file, c.decision]));
+  const items = d.approvals || [];
+  $('needs').innerHTML = items.length ? items.map((a, i) => `
+    <div class="item" data-file="${esc(a.file)}">
+      <span class="type ${a.type === 'money' ? 'money' : ''}">${esc(a.type || 'item')}</span><span class="muted">${esc(a.file)}</span>
+      <div class="what">${esc(a.what || a.file)}</div>
+      <details><summary>Details</summary><p>${esc(a.detail)}</p></details>
+      <div class="row" id="act${i}">${clicked[a.file] ? `<span class="done">${clicked[a.file] === 'approved' ? 'Approved' : 'Rejected'} — the brain updates within 2 hours</span>` : `
+        <button class="yes" onclick="decide(${i},'approved')">Approve</button>
+        <button class="no" onclick="decide(${i},'rejected')">Reject</button>
+        <textarea id="note${i}" placeholder="Note (optional)" aria-label="Note"></textarea>`}
+      </div>
+    </div>`).join('') : '<p class="muted">Nothing needs you right now.</p>';
+
+  const f = d.funnel || []; const max = Math.max(1, ...f.map(x => x.n));
+  $('funnel').innerHTML = f.map(x => `<div class="f"><span>${esc(x.step)}</span><span class="t"><i style="width:${Math.round(100 * x.n / max)}%"></i></span><span class="n">${x.n}</span></div>`).join('');
+
+  const o = d.outreach || {};
+  const st = o.paused_by_brake ? '<span class="pill stop">Paused by safety brake</span>' : (o.on ? '<span class="pill on">On</span>' : '<span class="pill off">Off</span>');
+  $('outreach').innerHTML = `${st}<p class="muted" style="margin:10px 0 0">Today: ${o.sent_today?.new || 0} new emails, ${o.sent_today?.total || 0} in total · Replies waiting: ${o.replies_waiting || 0} · Unsubscribed: ${o.unsubscribed || 0}</p>`;
+
+  const now = Date.now();
+  $('agents').innerHTML = (d.agents || []).map(a => {
+    const t = a.when ? Date.parse(a.when.replace(' ', 'T') + ':00+05:30') : 0;
+    const cls = !t ? '' : (now - t < 26 * 3600e3 ? 'ok' : 'old');
+    return `<li><span><i class="dot ${cls}"></i>${esc(a.agent)}</span><span class="muted">${esc(a.when || 'no run yet')}</span></li>`;
+  }).join('');
+  $('ceo').textContent = d.ceo || 'No CEO note yet.';
+}
+
+async function decide(i, decision) {
+  const el = document.querySelector(`.item:nth-of-type(${i + 1})`) || document.querySelectorAll('.needs .item')[i];
+  const file = document.querySelectorAll('.needs .item')[i].dataset.file;
+  const note = ($('note' + i) || {}).value || '';
+  $('act' + i).innerHTML = '<span class="muted">Saving…</span>';
+  try {
+    const r = await fetch(API, {method: 'POST', credentials: 'omit', headers: {'Content-Type': 'text/plain'},
+      body: JSON.stringify({action: 'decide', key: KEY, file, decision, note})});
+    const j = await r.json();
+    if (!j.ok) throw new Error();
+    $('act' + i).innerHTML = `<span class="done">${decision === 'approved' ? 'Approved' : 'Rejected'} — the brain updates within 2 hours</span>`;
+  } catch (e) {
+    $('act' + i).innerHTML = '<span class="err">Not saved. Check your connection and try again.</span>';
+    setTimeout(load, 1500);
+  }
+}
+
+$('keyBtn').onclick = () => { KEY = $('keyIn').value.trim(); try { localStorage.setItem('af_dash_key', KEY); } catch (e) {} $('loginErr').textContent = ''; load(); };
+$('keyIn').addEventListener('keydown', e => { if (e.key === 'Enter') $('keyBtn').click(); });
+$('forget').onclick = () => { try { localStorage.removeItem('af_dash_key'); } catch (e) {} KEY = ''; location.reload(); };
+load();
+</script>
+</body>
+</html>

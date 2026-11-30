@@ -1,41 +1,51 @@
 User-agent: GPTBot
 Allow: /
 Disallow: /r/
+Disallow: /hq/
 
 User-agent: OAI-SearchBot
 Allow: /
 Disallow: /r/
+Disallow: /hq/
 
 User-agent: ChatGPT-User
 Allow: /
 Disallow: /r/
+Disallow: /hq/
 
 User-agent: PerplexityBot
 Allow: /
 Disallow: /r/
+Disallow: /hq/
 
 User-agent: Google-Extended
 Allow: /
 Disallow: /r/
+Disallow: /hq/
 
 User-agent: ClaudeBot
 Allow: /
 Disallow: /r/
+Disallow: /hq/
 
 User-agent: Claude-SearchBot
 Allow: /
 Disallow: /r/
+Disallow: /hq/
 
 User-agent: Applebot-Extended
 Allow: /
 Disallow: /r/
+Disallow: /hq/
 
 User-agent: Bingbot
 Allow: /
 Disallow: /r/
+Disallow: /hq/
 
 User-agent: *
 Allow: /
 Disallow: /r/
+Disallow: /hq/
 
 Sitemap: https://askedfirsthq.com/sitemap.xml
