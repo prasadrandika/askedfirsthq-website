@@ -4,6 +4,7 @@
 
 ## How it works
 - We ask AI assistants 10 real customer questions for a business's trade and city and score how many times the business is named (0-10).
+- Each report also compares the business's website with the websites of the competitors AI named, and lists the sites the AI tells customers to check (e.g. Google Business Profile, Yelp, BBB).
 - We fix what is missing: website text, LocalBusiness schema, consistent listings, review requests and local guide mentions.
 - Monthly plans are charged only in months the score is above the starting score (measured on day one). One business per trade per city.
 
