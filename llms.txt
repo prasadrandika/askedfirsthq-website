@@ -31,6 +31,7 @@
 - [Privacy policy](https://askedfirsthq.com/privacy.html): How AskedFirst collects, uses and protects your information.
 - [Terms and refunds](https://askedfirsthq.com/terms.html): The terms for AskedFirst reports, Fix Packs and Monthly Growth, including our refund policy.
 - [Guides for local businesses](https://askedfirsthq.com/guides.html): Practical guides on getting recommended by AI assistants: websites, listings and reviews.
+- [What AI tells customers to check before they hire a contractor](https://askedfirsthq.com/guide-what-ai-tells-customers-to-check-before-hiring.html): We read 1,980 AI answers about local plumbers, HVAC firms, electricians and roofers. Here is what the AI told customers to check, and how to show it.
 - [How AI assistants choose which local businesses to recommend](https://askedfirsthq.com/guide-how-ai-picks-local-businesses.html): A plain-English look at where ChatGPT, Gemini and Perplexity get their answers about local businesses, and what that means for you.
 - [A 15-minute website checklist to help AI understand your business](https://askedfirsthq.com/guide-website-checklist.html): Small changes to your website that make it easier for AI assistants to describe and recommend your local business.
 - [How to get more reviews without feeling pushy](https://askedfirsthq.com/guide-reviews-without-awkwardness.html): Simple, honest ways for local businesses to get more customer reviews, which AI assistants use when recommending businesses.
