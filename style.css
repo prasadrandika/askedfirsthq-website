@@ -370,3 +370,4 @@ footer .legal{border-top:1px solid #2a1a47;margin-top:44px;padding-top:22px;disp
 .promises.light .promise{background:#fff;border-color:var(--rule)}
 .promises.light .promise h3{color:var(--ink)}.promises.light .promise p{color:var(--ink-2)}
 @media (max-width:900px){.statrow{grid-template-columns:1fr 1fr}}
+.prose ul.cols{columns:3;column-gap:28px}.prose ul.cols li{break-inside:avoid}@media (max-width:700px){.prose ul.cols{columns:2}}
