@@ -358,6 +358,17 @@ footer .legal{border-top:1px solid #2a1a47;margin-top:44px;padding-top:22px;disp
   .verdict .sc{font-size:22px}
   .qlist li{grid-template-columns:28px 1fr;font-size:15px}
   .qlist .chip{display:none}
+  /* tables: never wider than the phone */
+  .qtable{font-size:15px}
+  .qtable td:last-child{white-space:normal;padding-left:12px}
+  .qtable tr>td:first-child:nth-last-child(2){width:42%}
+  .qtable tr>td:first-child:nth-last-child(4),.qtable tr>td:first-child:nth-last-child(4)~td{font-size:13.5px;padding-left:6px;text-align:left}
+  .qtable tr>td:first-child:nth-last-child(4){padding-left:0}
+  /* lighter effects on phones (smoother scrolling) */
+  .mesh{filter:none}
+  .mesh i{animation:none!important}
+  .top{background:rgba(255,250,246,.96);backdrop-filter:none;-webkit-backdrop-filter:none}
+  .hero-foot{backdrop-filter:none}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media print{.top,footer,.cta{display:none}}

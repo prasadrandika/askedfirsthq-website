@@ -33,7 +33,7 @@
     let W = 0, H = 0, D = 1, t0 = performance.now(), phaseStart = t0, typed = 0;
 
     const size = () => {
-      D = Math.min(devicePixelRatio || 1, 2);
+      D = Math.min(devicePixelRatio || 1, innerWidth < 700 ? 1.5 : 2);
       W = cv.clientWidth; H = cv.clientHeight;
       cv.width = W * D; cv.height = H * D;
     };
@@ -168,10 +168,21 @@
         });
       }
       pins.filter(x => x.p[2] < 0).sort((a, b) => b.p[2] - a.p[2]).forEach(drawPin);
-      if (!reduce) requestAnimationFrame(frame);
+      if (!reduce && onScreen && !document.hidden) requestAnimationFrame(frame);
+      else { running = false; pausedAt = performance.now(); }
     }
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => requestAnimationFrame(frame));
-    else requestAnimationFrame(frame);
+    // only animate while the hero is on screen (saves battery, stops lag on phones)
+    let onScreen = true, running = false, pausedAt = 0;
+    const start = () => {
+      if (reduce || running || !onScreen || document.hidden) return;
+      if (pausedAt) { const gap = performance.now() - pausedAt; t0 += gap; phaseStart += gap; pausedAt = 0; }
+      running = true; requestAnimationFrame(frame);
+    };
+    if ('IntersectionObserver' in window) new IntersectionObserver(es => { onScreen = es[0].isIntersecting; start(); }).observe(stage);
+    document.addEventListener('visibilitychange', start);
+    const first = () => { running = true; requestAnimationFrame(frame); };
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(first);
+    else first();
     if (reduce) ro.disconnect = ro.disconnect; // static frame only
   }
 

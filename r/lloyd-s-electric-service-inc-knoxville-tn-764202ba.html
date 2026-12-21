@@ -10,7 +10,7 @@ body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#1c283
 h1{font-size:26px;margin:.2em 0} .muted{color:#7b8a8b;font-size:.92em}
 .score{display:flex;align-items:center;gap:20px;background:#f4f6f7;border-radius:14px;padding:18px 22px;margin:18px 0}
 .big{font-size:54px;font-weight:800;color:#c0392b}
-table{width:100%;border-collapse:collapse;font-size:.95em} td{padding:7px 6px;border-bottom:1px solid #eaeded}
+table{width:100%;border-collapse:collapse;font-size:.95em} @media(max-width:600px){table{display:block;overflow-x:auto;font-size:.88em} th,td{overflow-wrap:anywhere} body{overflow-wrap:break-word}} td{padding:7px 6px;border-bottom:1px solid #eaeded}
 td.yes{color:#1e8449;font-weight:600;white-space:nowrap} td.no{color:#c0392b;font-weight:600;white-space:nowrap}
 h2{font-size:18px;margin-top:28px} li{margin:8px 0}
 .cta{background:#2874a6;color:#fff;border-radius:12px;padding:18px 22px;margin-top:28px}
